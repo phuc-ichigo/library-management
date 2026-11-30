@@ -1,7 +1,7 @@
 <template>
     <footer class="footer-custom py-4 mt-auto">
         <div class="container text-center text-white fs-6">
-            <p class="mb-0">&copy; Thư Viện Online. Đồ án Phát triển ứng dụng Web - Nguyễn Minh Thiện</p>
+            <p class="mb-0">&copy; Thư Viện Online. Đồ án Phát triển ứng dụng Web - Lê Trọng Phúc (B2306574)</p>
         </div>
     </footer>
 </template>

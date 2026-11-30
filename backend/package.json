@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "license": "ISC",
-  "author": "Nguyen Minh Tri",
+  "author": "Le Trong Phuc",
   "type": "commonjs",
   "main": "server.js",
   "scripts": {
