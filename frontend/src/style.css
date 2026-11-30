@@ -1,0 +1,225 @@
+:root {
+  --primary-start: #0d9488;
+  --primary-end: #3b82f6;
+  --accent: #0d9488;
+  --accent-dark: #0f766e;
+}
+
+/* Theme variables and Animations */
+@keyframes floating {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.15); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes blob-delay {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(-30px, 40px) scale(0.9); }
+  66% { transform: translate(40px, -20px) scale(1.15); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-floating {
+  animation: floating 4s ease-in-out infinite;
+}
+
+.animate-blob {
+  animation: blob 10s infinite ease-in-out;
+}
+
+.animate-blob-delay {
+  animation: blob-delay 10s infinite ease-in-out;
+}
+
+/* Hover lift effect for Bootstrap cards */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08) !important;
+  border-color: rgba(13, 148, 136, 0.3) !important;
+}
+
+/* Glassmorphism utility */
+.bg-glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.hero-gradient {
+  background-color: #0f172a;
+}
+
+.text-gradient {
+  color: #ffffff;
+}
+
+html,
+body {
+  font-family: 'Be Vietnam Pro', 'Poppins', sans-serif;
+  background-color: #f1f5f9 !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Webkit scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 148, 136, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 148, 136, 0.4);
+}
+
+/* SweetAlert2 Light Quartz Customization & Toasts */
+.swal2-container {
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  background: rgba(15, 23, 42, 0.45) !important;
+}
+
+.swal2-popup {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 20px !important;
+  color: #0f172a !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+  padding: 1.5rem !important;
+}
+
+/* Custom Toast Popup Styles */
+.swal2-container.swal2-top-end .swal2-popup.custom-toast-popup,
+.swal2-popup.swal2-toast {
+  background: #ffffff !important; /* Đổi thành màu trắng trơn hoàn toàn (không còn phần mờ/trong suốt) */
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08) !important;
+  padding: 8px 14px 8px 10px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 320px !important;
+}
+
+.swal2-container {
+  z-index: 1060 !important; /* Đảm bảo nổi lên trên tất cả mọi thứ */
+}
+
+/* Chỉ áp dụng không che tương tác chuột và không nền mờ đối với container chứa Toast ở góc trên bên phải */
+.swal2-container.swal2-top-end {
+  top: 85px !important; /* Đặt ngay dưới header (header thường cao ~85px) */
+  right: 20px !important;
+  pointer-events: none !important; 
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.swal2-container.swal2-top-end .swal2-popup {
+  pointer-events: auto !important; /* Cho phép tương tác (hover, click tắt) trên toast */
+}
+
+.swal2-timer-progress-bar,
+.custom-toast-progress-bar {
+  display: none !important; /* Hoàn toàn ẩn thanh progress bar chạy */
+}
+
+.swal2-popup.swal2-toast .swal2-title,
+.swal2-container.swal2-top-end .swal2-title,
+.custom-toast-title {
+  color: #374151 !important;
+  font-family: 'Be Vietnam Pro', 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important; /* Không cho xuống dòng đối với toast */
+}
+
+.swal2-popup.swal2-toast .swal2-html-container,
+.swal2-container.swal2-top-end .swal2-html-container {
+  display: none !important; /* Ẩn thẻ html-container phụ đối với Toast để tránh dư dòng */
+}
+
+/* Custom Notification Buttons */
+.swal2-confirm,
+.btn-teal {
+  background-color: #0d9488 !important;
+  border-color: #0d9488 !important;
+  color: #ffffff !important;
+  border-radius: 50px !important;
+  font-weight: 600 !important;
+  padding: 8px 22px !important;
+  transition: all 0.2s ease !important;
+}
+.swal2-confirm:hover,
+.btn-teal:hover {
+  background-color: #0f766e !important;
+  border-color: #0f766e !important;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3) !important;
+}
+
+.swal2-cancel,
+.btn-slate {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #334155 !important;
+  border-radius: 50px !important;
+  font-weight: 600 !important;
+  padding: 8px 22px !important;
+  transition: all 0.2s ease !important;
+}
+.swal2-cancel:hover,
+.btn-slate:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Custom Notification Card Banner Utility */
+.notification-banner {
+  border-radius: 16px;
+  border-left: 4px solid #0d9488;
+  background-color: #f0fdfa;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.06);
+}
+
+.notification-banner-warning {
+  border-left-color: #f59e0b;
+  background-color: #fffbeb;
+}
+
+.notification-banner-danger {
+  border-left-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+/* Global rule to disable link underlines */
+a {
+  text-decoration: none !important;
+}
+
