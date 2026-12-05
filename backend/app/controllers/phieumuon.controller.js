@@ -56,6 +56,19 @@ exports.returnBook = async (req, res, next) => {
     }
 };
 
+exports.reportLost = async (req, res, next) => {
+    try {
+        const document = await phieuMuonService.reportLost(req.params.id);
+        return res.status(200).json({
+            success: true,
+            message: `Đã ghi nhận mất sách. Tiền phạt đền bù: ${document.tienPhat} VNĐ.`,
+            data: document
+        });
+    } catch (error) {
+        return next(error);
+    }
+};
+
 exports.payFine = async (req, res, next) => {
     try {
         const document = await phieuMuonService.payFine(req.params.id);

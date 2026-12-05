@@ -27,6 +27,7 @@ router.put('/:id/extend-reject', authMiddleware.isAdmin, phieuMuonController.rej
 router.put('/:id/approve', authMiddleware.isAdmin, phieuMuonController.approve);
 router.put('/:id/reject', authMiddleware.isAdmin, phieuMuonController.reject);
 router.put('/:id/return', authMiddleware.isAdmin, phieuMuonController.returnBook);
+router.put('/:id/lost', authMiddleware.isAdmin, phieuMuonController.reportLost);
 router.put('/:id/pay-fine', authMiddleware.isAdmin, phieuMuonController.payFine);
 
 module.exports = router;

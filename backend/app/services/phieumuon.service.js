@@ -212,6 +212,53 @@ class PhieuMuonService {
         return updatedPhieu;
     }
 
+    // 4b. Admin xác nhận độc giả làm mất sách (Phạt 100% đơn giá sách, trừ 20 uy tín)
+    async reportLost(id) {
+        if (!ObjectId.isValid(id)) throw new ApiError(400, 'ID không hợp lệ!');
+        const phieu = await PhieuMuon.findOne({ _id: new ObjectId(id) });
+        if (!phieu || phieu.trangThai !== 'DANG_MUON') {
+            throw new ApiError(400, 'Chỉ có thể báo mất đối với phiếu đang ở trạng thái Đang mượn!');
+        }
+
+        const [sach, docGia] = await Promise.all([
+            Sach.findOne({ _id: phieu.maSach }),
+            DocGia.findOne({ _id: phieu.maDocGia })
+        ]);
+
+        const tienPhat = sach && sach.donGia > 0 ? sach.donGia : 100000;
+        let diemMoi = (docGia ? docGia.diemUyTin : 100) - 20;
+        if (diemMoi < 0) diemMoi = 0;
+
+        if (docGia) {
+            await DocGia.updateOne({ _id: docGia._id }, { $set: { diemUyTin: diemMoi } });
+        }
+
+        // Giảm tổng số quyển của sách do đã bị mất (không hoàn lại soQuyenHienTai)
+        if (sach && sach.soQuyen > 0) {
+            await Sach.updateOne(
+                { _id: sach._id },
+                { $inc: { soQuyen: -1 }, $set: { updatedAt: new Date() } }
+            );
+        }
+
+        const updatedPhieu = await PhieuMuon.findOneAndUpdate(
+            { _id: phieu._id },
+            {
+                $set: {
+                    trangThai: 'MAT_SACH',
+                    ngayTraThucTe: new Date(),
+                    tienPhat,
+                    daThanhToanPhat: false,
+                    ghiChu: 'Làm mất sách',
+                    updatedAt: new Date()
+                }
+            },
+            { returnDocument: 'after' }
+        );
+
+        return updatedPhieu;
+    }
+
     // 5. Admin xác nhận đã thu tiền phạt
     async payFine(id) {
         if (!ObjectId.isValid(id)) throw new ApiError(400, 'ID không hợp lệ!');

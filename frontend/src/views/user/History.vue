@@ -161,6 +161,9 @@
                   <div v-if="phieu.trangThai === 'DA_TRA'" class="text-success fw-bold mt-1" style="font-size: 10px;">
                     Đã trả: {{ formatDate(phieu.ngayTraThucTe) }}
                   </div>
+                  <div v-else-if="phieu.trangThai === 'MAT_SACH'" class="text-danger fw-bold mt-1" style="font-size: 10px;">
+                    Báo mất: {{ formatDate(phieu.ngayTraThucTe) }}
+                  </div>
                 </div>
               </td>
 
@@ -289,6 +292,7 @@ const getStatusText = (phieu) => {
     case 'CHO_DUYET': return 'Chờ duyệt';
     case 'DANG_MUON': return 'Đang mượn';
     case 'DA_TRA': return 'Đã trả';
+    case 'MAT_SACH': return 'Mất sách';
     case 'DA_HUY': return 'Đã hủy';
     default: return phieu.trangThai;
   }
@@ -302,6 +306,7 @@ const getStatusBadgeClasses = (phieu) => {
     case 'CHO_DUYET': return 'bg-warning-subtle text-warning border-warning-subtle';
     case 'DANG_MUON': return 'bg-teal-subtle text-teal border-teal-subtle';
     case 'DA_TRA': return 'bg-success-subtle text-success border-success-subtle';
+    case 'MAT_SACH': return 'bg-danger-subtle text-danger border-danger-subtle';
     case 'DA_HUY': return 'bg-light text-secondary border-light-subtle';
     default: return 'bg-light text-secondary border-light-subtle';
   }

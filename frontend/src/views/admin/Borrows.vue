@@ -59,6 +59,14 @@
         <li class="nav-item">
           <button 
             class="nav-link border-0 fw-semibold px-3.5 py-2 rounded-2 small text-slate-600"
+            :class="{ 'active-tab': currentTab === 'MAT_SACH' }"
+            @click="changeTab('MAT_SACH')">
+            Mất sách
+          </button>
+        </li>
+        <li class="nav-item">
+          <button 
+            class="nav-link border-0 fw-semibold px-3.5 py-2 rounded-2 small text-slate-600"
             :class="{ 'active-tab': currentTab === 'DA_HUY' }"
             @click="changeTab('DA_HUY')">
             Đã hủy
@@ -134,6 +142,9 @@
                   <div v-if="phieu.trangThai === 'DA_TRA'" class="small text-emerald-700 font-mono mt-0.5" style="color: #047857;">
                     <i class="bi bi-check-all me-1"></i>Đã trả: {{ formatDate(phieu.ngayTraThucTe) }}
                   </div>
+                  <div v-else-if="phieu.trangThai === 'MAT_SACH'" class="small font-mono mt-0.5" style="color: #dc2626;">
+                    <i class="bi bi-exclamation-octagon me-1"></i>Báo mất: {{ formatDate(phieu.ngayTraThucTe) }}
+                  </div>
                 </div>
               </td>
 
@@ -190,9 +201,13 @@
                     @click="handleAction(phieu._id, 'return', 'Xác nhận độc giả đã trả sách?')">
                     <i class="bi bi-box-arrow-in-down me-1"></i> Nhận Trả Sách
                   </button>
+                  <button class="btn btn-sm btn-white text-red-600 border border-slate-200 shadow-2xs px-2.5 ms-1" style="color: #dc2626;"
+                    @click="handleAction(phieu._id, 'lost', 'Xác nhận độc giả làm mất sách? Hệ thống sẽ phạt 100% đơn giá sách và trừ 20 điểm uy tín!')">
+                    <i class="bi bi-exclamation-triangle me-1"></i> Báo mất
+                  </button>
                 </template>
 
-                <template v-if="phieu.trangThai === 'DA_TRA' && phieu.tienPhat > 0 && !phieu.daThanhToanPhat">
+                <template v-if="(phieu.trangThai === 'DA_TRA' || phieu.trangThai === 'MAT_SACH') && phieu.tienPhat > 0 && !phieu.daThanhToanPhat">
                   <button class="btn btn-sm btn-red fw-bold text-white shadow-2xs px-3" style="background-color: #dc2626; border-color: #dc2626;"
                     @click="handleAction(phieu._id, 'pay-fine', `Xác nhận thu ${formatCurrency(phieu.tienPhat)} tiền phạt?`)">
                     <i class="bi bi-cash-coin me-1"></i> Thu Tiền Phạt
@@ -275,6 +290,7 @@ const getStatusText = (phieu) => {
     case 'CHO_DUYET': return 'Chờ duyệt';
     case 'DANG_MUON': return 'Đang mượn';
     case 'DA_TRA': return 'Đã trả';
+    case 'MAT_SACH': return 'Mất sách';
     case 'DA_HUY': return 'Đã hủy';
     default: return phieu.trangThai;
   }
@@ -296,6 +312,8 @@ const getStatusBadgeStyle = (phieu) => {
       return 'background-color: #f0fdf4; color: #0d9488; border-color: #bbf7d0;';
     case 'DA_TRA':
       return 'background-color: #ecfdf5; color: #047857; border-color: #a7f3d0;';
+    case 'MAT_SACH':
+      return 'background-color: #fef2f2; color: #dc2626; border-color: #fecaca;';
     case 'DA_HUY':
       return 'background-color: #f1f5f9; color: #64748b; border-color: #cbd5e1;';
     default:
