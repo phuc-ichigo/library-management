@@ -24,8 +24,8 @@ export const useAuthStore = defineStore('auth', {
                 this.token = result.token;
                 this.user = result.user;
 
-                localStorage.setItem('token', this.token);
-                localStorage.setItem('user', JSON.stringify(this.user));
+                sessionStorage.setItem('token', this.token);
+                sessionStorage.setItem('user', JSON.stringify(this.user));
 
                 api.defaults.headers.common['Authorization'] = `Bearer ${this.token}`;
                 return result;
@@ -56,13 +56,15 @@ export const useAuthStore = defineStore('auth', {
         logout() {
             this.user = null;
             this.token = null;
-            localStorage.removeItem('token');
-            localStorage.removeItem('user');
-            localStorage.removeItem('auth');
+            sessionStorage.removeItem('token');
+            sessionStorage.removeItem('user');
+            sessionStorage.removeItem('auth');
             if (api.defaults.headers.common['Authorization']) {
                 delete api.defaults.headers.common['Authorization'];
             }
         }
     },
-    persist: true // Tự động lưu localStorage
+    persist: {
+        storage: sessionStorage // Tách riêng phiên đăng nhập theo từng tab
+    }
 });

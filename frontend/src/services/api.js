@@ -12,7 +12,7 @@ const api = axios.create({
 // Interceptor YÊU CẦU (Gắn Token)
 api.interceptors.request.use(
     (config) => {
-        const authState = JSON.parse(localStorage.getItem('auth') || '{}');
+        const authState = JSON.parse(sessionStorage.getItem('auth') || '{}');
         const token = authState.token;
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
@@ -40,7 +40,7 @@ api.interceptors.response.use(
 
         // Nếu hết hạn token (401) VÀ KHÔNG PHẢI đang ở form đăng nhập -> Đá ra ngoài
         if (status === 401 && !isLoginRequest) {
-            localStorage.removeItem('auth');
+            sessionStorage.removeItem('auth');
             window.location.href = '/login';
         }
         // Các lỗi khác (bao gồm sai mật khẩu 401 khi login) -> Hiện thông báo
